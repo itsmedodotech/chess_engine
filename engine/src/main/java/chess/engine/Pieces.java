@@ -1,3 +1,4 @@
+package chess.engine;
 
 class PiecePosition {
     char x;
@@ -30,6 +31,7 @@ public abstract class Pieces {
     PieceType value;
     PiecePosition position;
     PieceMoves moves;
+    private boolean moved;
 
     public Pieces(PieceColor color,PieceType value, PiecePosition position, PieceMoves moves) {
         this.color = color;
@@ -52,6 +54,14 @@ public abstract class Pieces {
 
     public void setPosition(PiecePosition position) {
         this.position = position;
+    }
+
+    public boolean hasMoved() {
+        return moved;
+    }
+
+    void markMoved() {
+        moved = true;
     }
 
     public PieceType getValue() {
@@ -99,7 +109,7 @@ class King extends Pieces {
 
 class Knight extends Pieces {
     public Knight(PieceColor color, PiecePosition position) {
-        super(color,PieceType.KNIGHT,position, new PieceMoves(new MoveDirection[]{MoveDirection.KNIGHT_1,MoveDirection.KNIGHT_2,MoveDirection.KNIGHT_3,MoveDirection.KNIGHT_4,MoveDirection.KNIGHT_5,MoveDirection.KNIGHT_6,MoveDirection.KNIGHT_7,MoveDirection.KNIGHT_8}, 7));
+        super(color,PieceType.KNIGHT,position, new PieceMoves(new MoveDirection[]{MoveDirection.KNIGHT_1,MoveDirection.KNIGHT_2,MoveDirection.KNIGHT_3,MoveDirection.KNIGHT_4,MoveDirection.KNIGHT_5,MoveDirection.KNIGHT_6,MoveDirection.KNIGHT_7,MoveDirection.KNIGHT_8}, 1));
     }
 }
 

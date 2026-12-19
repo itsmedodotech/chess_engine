@@ -1,3 +1,5 @@
+package chess.engine;
+
 enum PieceColor {
     WHITE,
     BLACK,
